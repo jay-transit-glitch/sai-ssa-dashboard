@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><%= sister.first_name %>'s Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root { --sai-red: #cc0000; --soft-pink: #fff5f5; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--soft-pink); padding: 20px; }
+        .container { max-width: 700px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .header { text-align: center; border-bottom: 2px solid var(--soft-pink); padding-bottom: 20px; margin-bottom: 20px; }
+        .stat-row { display: flex; justify-content: space-around; margin-bottom: 30px; }
+        .stat-box { text-align: center; }
+        .stat-box h3 { margin: 0; color: #666; font-size: 0.8em; text-transform: uppercase; }
+        .stat-box p { font-size: 1.8em; font-weight: bold; color: var(--sai-red); margin: 5px 0; }
+        h2 { font-family: 'Playfair Display', serif; color: var(--sai-red); }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        th, td { text-align: left; padding: 12px; border-bottom: 1px solid #eee; }
+        .back-btn { text-decoration: none; color: #666; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/dashboard" class="back-btn">← Back to Dashboard</a>
+        <div class="header">
+            <h2><%= sister.first_name %> <%= sister.last_name %></h2>
+            <p><%= sister.email %></p>
+        </div>
+
+        <div class="stat-row">
+            <div class="stat-box">
+                <h3>Total Fines</h3>
+                <p>$<%= totals.fines.toFixed(2) %></p>
+            </div>
+            <div class="stat-box">
+                <h3>Service Hours</h3>
+                <p><%= totals.hours %> hrs</p>
+            </div>
+        </div>
+
+        <h3>Fine History</h3>
+        <table>
+            <% fines.forEach(fine => { %>
+                <tr>
+                    <td><%= fine.reason %></td>
+                    <td style="color: var(--sai-red); text-align: right;">$<%= fine.amount %></td>
+                </tr>
+            <% }) %>
+        </table>
+
+        <h3>Service Log</h3>
+        <table>
+            <% hours.forEach(entry => { %>
+                <tr>
+                    <td><%= entry.description %></td>
+                    <td style="text-align: right;"><%= entry.hours_count %> hrs</td>
+                </tr>
+            <% }) %>
+        </table>
+    </div>
+</body>
+</html>
