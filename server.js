@@ -26,6 +26,10 @@ const isAuthenticated = (req, res, next) => {
     res.redirect('/login');
 };
 
+app.get('/', (req, res) => {
+    res.redirect('/dashboard');
+});
+
 // Login Routes
 app.get('/login', (req, res) => {
     res.render('login');
